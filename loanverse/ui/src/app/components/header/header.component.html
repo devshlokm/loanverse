@@ -1,0 +1,95 @@
+<header class="app-header glass">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+        <a [routerLink]="logoLink()" class="app-header-logo d-flex align-items-center gap-2 text-decoration-none">
+            <lucide-icon name="landmark" [size]="28" class="logo-icon"></lucide-icon>
+            <span class="fw-semibold">{{ logoTitle() }}</span>
+        </a>
+
+        <nav class="d-flex align-items-center gap-2 flex-wrap">
+            @if (isCustomer()) {
+            <!-- Customer: profile dropdown (Profile, Sign out) + theme only -->
+            <div class="d-flex align-items-center ms-auto gap-2">
+                <!-- Theme toggle -->
+                <button type="button"
+                    class="nav-link-btn theme-toggle d-inline-flex align-items-center justify-content-center"
+                    (click)="theme.toggleTheme()"
+                    [attr.aria-label]="theme.isDark() ? 'Switch to light' : 'Switch to dark'">
+                    @if (theme.isDark()) {
+                    <lucide-icon name="sun" [size]="18"></lucide-icon>
+                    } @else {
+                    <lucide-icon name="moon" [size]="18"></lucide-icon>
+                    }
+                </button>
+
+                <!-- Profile -->
+                <a class="nav-link-btn d-inline-flex align-items-center gap-1" routerLink="/cust/profile"
+                    aria-label="Profile">
+                    <lucide-icon name="user-circle" [size]="22"></lucide-icon>
+                    <span>Profile</span>
+                </a>
+
+                <!-- Sign out -->
+                <button type="button" class="nav-link-btn d-inline-flex align-items-center gap-1"
+                    (click)="auth.logout()" aria-label="Sign out">
+                    <lucide-icon name="log-out" [size]="18"></lucide-icon>
+                    <span>Sign out</span>
+                </button>
+            </div>
+
+            } @else if (isPublic()) {
+            <a routerLink="/cust/signin" routerLinkActive="active" class="nav-link-btn"
+                [routerLinkActiveOptions]="{ exact: false }">
+                <lucide-icon name="log-in" [size]="18"></lucide-icon>
+                Sign in
+            </a>
+            <a routerLink="/bank/signin" class="nav-link-btn">
+                <lucide-icon name="building-2" [size]="18"></lucide-icon>
+                Bank
+            </a>
+            <a routerLink="/cust/register" class="nav-link-btn nav-link-btn-primary">
+                <lucide-icon name="user-plus" [size]="18"></lucide-icon>
+                Register
+            </a>
+            <button type="button" class="nav-link-btn theme-toggle" (click)="theme.toggleTheme()"
+                [attr.aria-label]="theme.isDark() ? 'Switch to light' : 'Switch to dark'">
+                @if (theme.isDark()) {
+                <lucide-icon name="sun" [size]="18"></lucide-icon>
+                } @else {
+                <lucide-icon name="moon" [size]="18"></lucide-icon>
+                }
+            </button>
+            }
+            @else if (isBank()) {
+            @if (role() === 'admin') {
+            <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link-btn">Admin</a>
+            <a routerLink="/bank/dashboard" routerLinkActive="active" class="nav-link-btn">Dashboard</a>
+            <a routerLink="/bank/tasks" routerLinkActive="active" class="nav-link-btn">Tasks</a>
+            <a routerLink="/bank/loans" routerLinkActive="active" class="nav-link-btn">Loans</a>
+            <a routerLink="/bank/auctions" routerLinkActive="active" class="nav-link-btn">Auctions</a>
+            }
+            @else if(role()==='management'){
+            <a routerLink="/bank/dashboard" routerLinkActive="active" class="nav-link-btn">Dashboard</a>
+            <a routerLink="/bank/tasks" routerLinkActive="active" class="nav-link-btn">Tasks</a>
+            <a routerLink="/bank/loans" routerLinkActive="active" class="nav-link-btn">Loans</a>
+            <a routerLink="/bank/auctions" routerLinkActive="active" class="nav-link-btn">Auctions</a>
+            }
+            @else if (role() !== 'admin' || role() !== 'management') {
+            <a routerLink="/bank/tasks" routerLinkActive="active" class="nav-link-btn">Dashboard</a>
+            }
+            <a routerLink="/bank/reset-password" class="nav-link-btn">Reset password</a>
+            <button type="button" class="nav-link-btn" (click)="auth.logout()">
+                <lucide-icon name="log-out" [size]="18"></lucide-icon>
+                Sign out
+            </button>
+            <button type="button" class="nav-link-btn theme-toggle" (click)="theme.toggleTheme()"
+                [attr.aria-label]="theme.isDark() ? 'Switch to light' : 'Switch to dark'">
+                @if (theme.isDark()) {
+                <lucide-icon name="sun" [size]="18"></lucide-icon>
+                } @else {
+                <lucide-icon name="moon" [size]="18"></lucide-icon>
+                }
+            </button>
+            }
+        </nav>
+    </div>
+</header>

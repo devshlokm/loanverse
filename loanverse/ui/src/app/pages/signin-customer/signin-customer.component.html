@@ -1,0 +1,51 @@
+<div class="glass-card animate-scale-in">
+  <h2 class="h4 mb-4">Customer sign in</h2>
+
+  @if (step === 'credentials') {
+    <form [formGroup]="form" (ngSubmit)="sendOtp()">
+      <div class="mb-3">
+        <label class="form-label required">Email or phone</label>
+        <input formControlName="username" class="form-control" type="text" placeholder="Email or 10-digit phone" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label required">Password</label>
+        <input formControlName="password" class="form-control" type="password" />
+      </div>
+      <app-captcha-block
+        [imageBase64]="captchaImage"
+        [loading]="captchaLoading"
+        [captchaValue]="captchaValue"
+        (captchaValueChange)="captchaValue = $event"
+        (refresh)="loadCaptcha()"
+      />
+      <button type="submit" class="btn btn-primary w-100 mt-3" [disabled]="submitLoading">
+        {{ submitLoading ? 'Sending OTP…' : 'Send OTP' }}
+      </button>
+    </form>
+  } @else {
+    <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
+      <p class="text-muted small mb-3">Enter the OTP sent to your email or phone.</p>
+      <div class="mb-3">
+        <label class="form-label required">OTP</label>
+        <input formControlName="otp" class="form-control" type="text" maxlength="6" />
+      </div>
+      <app-captcha-block
+        [imageBase64]="captchaImage"
+        [loading]="captchaLoading"
+        [captchaValue]="captchaValue"
+        (captchaValueChange)="captchaValue = $event"
+        (refresh)="loadCaptcha()"
+      />
+      <div class="d-flex gap-2 mt-4">
+        <button type="button" class="btn btn-outline-secondary" (click)="back()">Back</button>
+        <button type="submit" class="btn btn-primary flex-grow-1" [disabled]="submitLoading">
+          {{ submitLoading ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <p class="mt-4 mb-0 small text-center text-muted">
+    <a routerLink="/cust/forgot-password">Forgot password?</a> · <a routerLink="/cust/register">Register</a>
+  </p>
+</div>

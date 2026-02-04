@@ -1,0 +1,151 @@
+// =============================================================================
+// DARK THEME — Teal-aligned; cool slate (no brown). Matches light teal palette.
+// =============================================================================
+
+[data-theme='dark'] {
+  // Bootstrap 5 compatibility: utilities (.text-muted, .text-body-secondary, body, etc.) use theme colors
+  --bs-body-color: var(--color-text);
+  --bs-body-color-rgb: 248, 250, 252;
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-secondary-color-rgb: 203, 213, 225;
+  --bs-heading-color: var(--color-text);
+  --bs-border-color: var(--color-border);
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.1);
+
+  // Primary teal (same family as light, slightly brighter for dark BG)
+  --color-primary-50: #ccfbf1;
+  --color-primary-100: #99f6e4;
+  --color-primary-200: #5eead4;
+  --color-primary-300: #2dd4bf;
+  --color-primary-400: #14b8a6;
+  --color-primary-500: #0d9488;
+  --color-primary-600: #0f766e;
+  --color-primary-700: #115e59;
+  --color-primary-800: #134e4a;
+  --color-primary-900: #0f403c;
+
+  // Accent (amber, softer)
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+
+  // Cool slate neutrals (no brown) — works with teal
+  --color-neutral-0: #0f1419;
+  --color-neutral-50: #1a2332;
+  --color-neutral-100: #243044;
+  --color-neutral-200: #2d3d52;
+  --color-neutral-300: #475569;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #cbd5e1;
+  --color-neutral-600: #e2e8f0;
+  --color-neutral-700: #f1f5f9;
+  --color-neutral-800: #f8fafc;
+  --color-neutral-900: #ffffff;
+
+  --color-success: var(--color-primary-400);
+  --color-warning: var(--color-accent-400);
+  --color-danger: #f87171;
+  --color-info: var(--color-primary-400);
+
+  --color-bg: var(--color-neutral-0);
+  --color-bg-elevated: var(--color-neutral-50);
+  --color-surface: var(--color-neutral-50);
+  --color-text: var(--color-neutral-800);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-inverse: var(--color-neutral-0);
+  --color-border: var(--color-neutral-200);
+  --color-border-focus: var(--color-primary-400);
+
+  // Glass (dark) — slate tint
+  --glass-bg: rgba(26, 35, 50, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  --skeleton-base: var(--color-neutral-200);
+  --skeleton-highlight: var(--color-neutral-100);
+
+  // Overlay (e.g. global spinner)
+  --overlay-bg: rgba(15, 20, 25, 0.9);
+
+  // Form controls: ensure readable text and placeholder in dark
+  --input-bg: var(--color-neutral-100);
+  --input-border: var(--color-neutral-200);
+  --input-placeholder: var(--color-neutral-400);
+
+  // Force text to use theme colors (avoid black in dark mode)
+  .small,
+  small {
+    color: var(--color-text-muted) !important;
+  }
+  .text-muted,
+  .text-body-secondary,
+  dt.text-muted,
+  .config-kv .k,
+  .form-text,
+  .lead.text-muted {
+    color: var(--color-text-muted) !important;
+  }
+  .lead:not(.text-muted) {
+    color: var(--color-text);
+  }
+  label,
+  .form-label,
+  dt,
+  dd,
+  .modal-title,
+  .admin-section-title,
+  .config-card h6 {
+    color: var(--color-text);
+  }
+  .badge {
+    color: var(--color-text-inverse);
+  }
+  // Ensure table captions and any Bootstrap secondary text follow theme
+  .table caption,
+  .figure-caption,
+  .breadcrumb-item.active {
+    color: var(--color-text-muted);
+  }
+  // Spinner and loading text
+  .spinner-border,
+  .spinner-border-sm {
+    border-color: currentColor;
+    border-right-color: transparent;
+  }
+  .text-primary { color: var(--color-primary-400) !important; }
+  .text-danger { color: var(--color-danger) !important; }
+  .text-success { color: var(--color-primary-400) !important; }
+  .text-warning { color: var(--color-accent-400) !important; }
+  .text-info { color: var(--color-primary-400) !important; }
+  // .text-dark kept as dark for use on light surfaces (e.g. badges)
+  .alert-danger,
+  .alert-danger .text-danger {
+    color: var(--color-danger);
+  }
+  // Bootstrap background utilities — use theme surfaces so text stays readable
+  .bg-light {
+    background-color: var(--color-neutral-100) !important;
+    color: var(--color-text);
+  }
+  .bg-dark {
+    background-color: var(--color-neutral-200) !important;
+    color: var(--color-text);
+  }
+  .bg-body {
+    background-color: var(--color-bg) !important;
+    color: var(--color-text);
+  }
+  .btn-link {
+    color: var(--color-primary-400);
+    &:hover {
+      color: var(--color-primary-300);
+    }
+  }
+}

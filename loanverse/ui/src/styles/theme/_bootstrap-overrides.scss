@@ -1,0 +1,296 @@
+// =============================================================================
+// Override Bootstrap to use theme tokens (cards, buttons, inputs, tables)
+// =============================================================================
+
+// Cards → glass-card style optional; default elevated surface
+.card {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: box-shadow var(--duration-normal) var(--ease-out);
+  .card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-6);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-md);
+  }
+  .card-body {
+    padding: var(--space-6);
+  }
+  .card-footer {
+    background-color: transparent;
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+.card.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+// Buttons — teal only; focus ring teal (no blue)
+.btn-primary {
+  background-color: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  &:hover {
+    background-color: var(--color-primary-700);
+    border-color: var(--color-primary-700);
+    color: var(--color-text-inverse);
+  }
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary-500);
+  }
+  &:active {
+    background-color: var(--color-primary-700);
+    border-color: var(--color-primary-700);
+  }
+}
+[data-theme='dark'] .btn-primary {
+  &:focus,
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary-400);
+  }
+}
+
+.btn-outline-primary {
+  color: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+  border-radius: var(--radius-lg);
+  &:hover {
+    background-color: var(--color-primary-50);
+    border-color: var(--color-primary-700);
+    color: var(--color-primary-700);
+  }
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary-500);
+  }
+  &:active {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+  }
+  [data-theme='dark'] & {
+    color: var(--color-primary-400);
+    border-color: var(--color-primary-400);
+    &:hover {
+      background-color: rgba(13, 148, 136, 0.15);
+      color: var(--color-primary-300);
+    }
+    &:focus,
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary-400);
+    }
+  }
+}
+
+.btn-outline-secondary,
+.btn-secondary {
+  border-radius: var(--radius-lg);
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-border);
+  }
+  &:active {
+    border-color: var(--color-neutral-400);
+    background-color: var(--color-neutral-100);
+    color: var(--color-text);
+  }
+}
+[data-theme='dark'] .btn-outline-secondary,
+[data-theme='dark'] .btn-secondary {
+  &:active {
+    background-color: var(--color-neutral-200);
+    border-color: var(--color-neutral-300);
+  }
+}
+
+// Prevent any blue focus/active on buttons app-wide
+.btn,
+button:not([type='submit']):not(.nav-link-btn) {
+  &:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+  &:active {
+    // Avoid browser default blue tint
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+// Form controls — rounded, teal focus (no blue)
+.form-control,
+.form-select {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-base);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  &:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+  }
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+[data-theme='dark'] .form-control,
+[data-theme='dark'] .form-select {
+  background-color: var(--input-bg, var(--color-neutral-100));
+  border-color: var(--input-border, var(--color-neutral-200));
+  color: var(--color-text);
+  &::placeholder {
+    color: var(--input-placeholder, var(--color-neutral-400));
+  }
+}
+[data-theme='dark'] .form-control:focus,
+[data-theme='dark'] .form-select:focus {
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+.form-label.required::after {
+  content: ' *';
+  color: var(--color-danger);
+}
+
+// Tables
+.table {
+  color: var(--color-text);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: var(--color-neutral-50);
+  --bs-table-hover-bg: var(--color-neutral-100);
+  --bs-table-border-color: var(--color-border);
+}
+[data-theme='dark'] .table {
+  --bs-table-striped-bg: var(--color-neutral-100);
+  --bs-table-hover-bg: var(--color-neutral-200);
+}
+
+// Alerts (ng-bootstrap / Bootstrap)
+.alert {
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+.alert-info {
+  background-color: var(--color-primary-50);
+  border-color: var(--color-primary-200);
+  color: var(--color-primary-800);
+}
+[data-theme='dark'] .alert-info {
+  background-color: rgba(13, 148, 136, 0.2);
+  border-color: var(--color-primary-700);
+  color: var(--color-primary-200);
+}
+
+// Modal — theme-aware; close icon uses theme colors
+.modal-content {
+  background-color: var(--color-bg-elevated);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.modal-header {
+  border-bottom-color: var(--color-border);
+}
+.modal-footer {
+  border-top-color: var(--color-border);
+}
+.btn-close {
+  filter: none;
+  opacity: 0.7;
+}
+[data-theme='dark'] .btn-close {
+  filter: invert(1);
+}
+
+// Nav
+.nav-link {
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+  &:hover {
+    color: var(--color-text);
+  }
+  &.active {
+    color: var(--color-primary-600);
+    font-weight: var(--font-weight-medium);
+  }
+}
+
+// Dropdown (ng-bootstrap / Bootstrap) — theme-aware
+.dropdown-menu {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+.dropdown-item {
+  color: var(--color-text);
+  &:hover,
+  &:focus {
+    background-color: var(--color-neutral-100);
+    color: var(--color-text);
+  }
+  &:active {
+    background-color: var(--color-neutral-200);
+    color: var(--color-text);
+  }
+}
+[data-theme='dark'] .dropdown-menu {
+  background-color: var(--color-neutral-50);
+  border-color: var(--color-border);
+}
+[data-theme='dark'] .dropdown-item {
+  color: var(--color-text);
+  &:hover,
+  &:focus {
+    background-color: var(--color-neutral-200);
+    color: var(--color-text);
+  }
+  &:active {
+    background-color: var(--color-neutral-300);
+  }
+}
+
+// Pagination
+.pagination {
+  .page-link {
+    color: var(--color-text);
+    background-color: var(--color-bg-elevated);
+    border-color: var(--color-border);
+    &:hover {
+      color: var(--color-primary-600);
+      background-color: var(--color-neutral-100);
+      border-color: var(--color-border);
+    }
+  }
+  .page-item.disabled .page-link {
+    color: var(--color-text-muted);
+    background-color: var(--color-bg-elevated);
+  }
+}
+[data-theme='dark'] .pagination .page-link:hover {
+  color: var(--color-primary-400);
+  background-color: var(--color-neutral-200);
+}

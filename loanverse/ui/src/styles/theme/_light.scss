@@ -1,0 +1,73 @@
+// =============================================================================
+// LIGHT THEME — Warm, soft; trust + clarity
+// Primary: teal. Accent: amber. Neutrals: warm gray.
+// =============================================================================
+
+:root,
+[data-theme='light'] {
+  // ---- Brand (no blue) ----
+  // Teal: calm, trust, growth (H 168)
+  --color-primary-50: #e6f7f5;
+  --color-primary-100: #b3e8e2;
+  --color-primary-200: #80d9cf;
+  --color-primary-300: #4dcabc;
+  --color-primary-400: #26beb3;
+  --color-primary-500: #0d9488;
+  --color-primary-600: #0f766e;
+  --color-primary-700: #115e59;
+  --color-primary-800: #134e4a;
+  --color-primary-900: #13403c;
+
+  // Amber: premium, warmth (H 38)
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+
+  // Warm neutrals (slight yellow tint)
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafaf9;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e7e5e4;
+  --color-neutral-300: #d6d3d1;
+  --color-neutral-400: #a8a29e;
+  --color-neutral-500: #78716c;
+  --color-neutral-600: #57534e;
+  --color-neutral-700: #44403c;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1c1917;
+
+  // Semantic
+  --color-success: var(--color-primary-600);
+  --color-warning: var(--color-accent-500);
+  --color-danger: #b91c1c;
+  --color-info: var(--color-primary-600);
+
+  // Surface & text
+  --color-bg: var(--color-neutral-50);
+  --color-bg-elevated: var(--color-neutral-0);
+  --color-surface: var(--color-neutral-0);
+  --color-text: var(--color-neutral-800);
+  --color-text-muted: var(--color-neutral-600);
+  --color-text-inverse: var(--color-neutral-0);
+  --color-border: var(--color-neutral-200);
+  --color-border-focus: var(--color-primary-500);
+
+  // Glass (light)
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  // Skeleton
+  --skeleton-base: var(--color-neutral-200);
+  --skeleton-highlight: var(--color-neutral-100);
+
+  // Overlay (e.g. global spinner)
+  --overlay-bg: rgba(255, 255, 255, 0.88);
+}

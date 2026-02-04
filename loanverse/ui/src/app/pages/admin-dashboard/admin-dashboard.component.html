@@ -1,0 +1,438 @@
+<div class="container-fluid py-4">
+  <h1 class="mb-4">Admin Dashboard</h1>
+
+  <!-- 1. Users table -->
+  <section class="admin-section">
+    <h2 class="admin-section-title">
+      <lucide-icon name="user-circle" [size]="22"></lucide-icon>
+      Users
+    </h2>
+    <div class="admin-toolbar">
+      <input
+        type="text"
+        class="admin-search-inp"
+        placeholder="Name"
+        [ngModel]="userSearchName()"
+        (ngModelChange)="userSearchName.set($event)"
+      />
+      <input
+        type="text"
+        class="admin-search-inp"
+        placeholder="Email"
+        [ngModel]="userSearchEmail()"
+        (ngModelChange)="userSearchEmail.set($event)"
+      />
+      <input
+        type="text"
+        class="admin-search-inp"
+        placeholder="Phone"
+        [ngModel]="userSearchPhone()"
+        (ngModelChange)="userSearchPhone.set($event)"
+      />
+      <select
+        class="admin-search-inp"
+        [ngModel]="userSearchRole()"
+        (ngModelChange)="userSearchRole.set($event)"
+      >
+        <option value="">All roles</option>
+        @for (r of roles; track r) {
+          <option [value]="r">{{ r }}</option>
+        }
+      </select>
+      <select
+        class="admin-search-inp"
+        [ngModel]="userSearchStatus()"
+        (ngModelChange)="userSearchStatus.set($event)"
+      >
+        <option value="">All status</option>
+        <option [value]="true">Active</option>
+        <option [value]="false">Archived</option>
+      </select>
+      <button type="button" class="btn btn-primary btn-sm" (click)="onUsersSearch()">
+        <lucide-icon name="search" [size]="16"></lucide-icon>
+        Search
+      </button>
+      <button type="button" class="btn btn-outline-primary btn-sm ms-auto" (click)="openAddUser(addUserTpl)">
+        <lucide-icon name="plus" [size]="16"></lucide-icon>
+        Add new user
+      </button>
+    </div>
+    <div class="admin-table-wrap">
+      @if (usersLoading()) {
+        <p class="p-3 text-muted mb-0">Loading users…</p>
+      } @else {
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of users(); track u.userId) {
+              <tr>
+                <td>{{ u.userId }}</td>
+                <td>{{ u.firstName }} {{ u.middleName }} {{ u.lastName }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.phone }}</td>
+                <td>{{ u.role }}</td>
+                <td>
+                  @if (u.status) {
+                    <span class="badge bg-success">Active</span>
+                  } @else {
+                    <span class="badge bg-secondary">Archived</span>
+                  }
+                </td>
+                <td>
+                  <button type="button" class="btn-icon" (click)="openModifyUser(modifyUserTpl, u)" title="Modify">
+                    <lucide-icon name="pencil" [size]="16"></lucide-icon>
+                  </button>
+                  <button type="button" class="btn-icon" (click)="archiveUser(u)" title="Archive">
+                    <lucide-icon name="archive" [size]="16"></lucide-icon>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="text-muted text-center py-4">No users found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+    @if (!usersLoading() && usersTotal() > 0) {
+      <div class="d-flex justify-content-between align-items-center px-3 py-2 border-top">
+        <span class="small text-muted">Total {{ usersTotal() }} users</span>
+        <ngb-pagination
+          [collectionSize]="usersTotal()"
+          [page]="usersPage()"
+          [pageSize]="pageSize"
+          [maxSize]="5"
+          (pageChange)="onUsersPageChange($event)"
+        />
+      </div>
+    }
+  </section>
+
+  <!-- 2. Logs table -->
+  <section class="admin-section">
+    <h2 class="admin-section-title">
+      <lucide-icon name="file-text" [size]="22"></lucide-icon>
+      Logs
+    </h2>
+    <div class="admin-toolbar">
+      <input
+        type="text"
+        class="admin-search-inp"
+        placeholder="User ID"
+        [ngModel]="logSearchUserId()"
+        (ngModelChange)="logSearchUserId.set($event)"
+      />
+      <input
+        type="text"
+        class="admin-search-inp"
+        placeholder="Action contains"
+        [ngModel]="logSearchAction()"
+        (ngModelChange)="logSearchAction.set($event)"
+      />
+      <input
+        type="datetime-local"
+        class="admin-search-inp"
+        placeholder="From"
+        [ngModel]="logSearchFrom()"
+        (ngModelChange)="logSearchFrom.set($event)"
+      />
+      <input
+        type="datetime-local"
+        class="admin-search-inp"
+        placeholder="To"
+        [ngModel]="logSearchTo()"
+        (ngModelChange)="logSearchTo.set($event)"
+      />
+      <button type="button" class="btn btn-primary btn-sm" (click)="onLogsSearch()">
+        <lucide-icon name="search" [size]="16"></lucide-icon>
+        Search
+      </button>
+    </div>
+    <div class="admin-table-wrap">
+      @if (logsLoading()) {
+        <p class="p-3 text-muted mb-0">Loading logs…</p>
+      } @else {
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Log ID</th>
+              <th>User ID</th>
+              <th>Action</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (l of logs(); track l.logId) {
+              <tr>
+                <td>{{ l.logId }}</td>
+                <td>{{ l.userId ?? '—' }}</td>
+                <td>{{ l.action }}</td>
+                <td>{{ formatDate(l.timeStamp) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-muted text-center py-4">No logs found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+    @if (!logsLoading() && logsTotal() > 0) {
+      <div class="d-flex justify-content-between align-items-center px-3 py-2 border-top">
+        <span class="small text-muted">Total {{ logsTotal() }} logs</span>
+        <ngb-pagination
+          [collectionSize]="logsTotal()"
+          [page]="logsPage()"
+          [pageSize]="pageSize"
+          [maxSize]="5"
+          (pageChange)="onLogsPageChange($event)"
+        />
+      </div>
+    }
+  </section>
+
+  <!-- 3. Config -->
+  <section class="admin-section">
+    <h2 class="admin-section-title">
+      <lucide-icon name="settings" [size]="22"></lucide-icon>
+      App config (loan products)
+    </h2>
+    @if (configLoading()) {
+      <p class="p-3 text-muted mb-0">Loading config…</p>
+    } @else {
+      <div class="p-3">
+        @if (config()?.version) {
+          <p class="small text-muted mb-3">Version: {{ config()?.version }}</p>
+        }
+        @if (config()?.benchmarks?.rbi_repo_rate_percent != null) {
+          <p class="small mb-3">
+            <span class="config-kv"><span class="k">RBI Repo rate %</span>{{ config()?.benchmarks?.rbi_repo_rate_percent }}</span>
+          </p>
+        }
+        <div class="config-grid">
+          @for (key of getLoanProductKeys(); track key) {
+            <div class="config-card">
+              <h6>{{ formatConfigLabel(key) }}</h6>
+              @if (getLoanProduct(key)?.rates) {
+                <div class="config-kv"><span class="k">EBLR spread (bps)</span>{{ getLoanProduct(key)?.rates?.eblr_spread_bps }}</div>
+                <div class="config-kv"><span class="k">Floor rate %</span>{{ getLoanProduct(key)?.rates?.floor_rate }}</div>
+                <div class="config-kv"><span class="k">Ceiling rate %</span>{{ getLoanProduct(key)?.rates?.ceiling_rate }}</div>
+              }
+              @if (getLoanProduct(key)?.validations) {
+                <div class="config-kv"><span class="k">Min loan</span>{{ getLoanProduct(key)?.validations?.['min_loan_amount'] }}</div>
+                <div class="config-kv"><span class="k">Max loan</span>{{ getLoanProduct(key)?.validations?.['max_loan_amount'] }}</div>
+                <div class="config-kv"><span class="k">Tenure (months)</span>{{ getLoanProduct(key)?.validations?.['min_tenure_months'] }}–{{ getLoanProduct(key)?.validations?.['max_tenure_months'] }}</div>
+              }
+              <button type="button" class="btn btn-sm btn-outline-primary mt-2" (click)="openConfigEditModal(configEditTpl, key)">
+                Edit
+              </button>
+            </div>
+          }
+        </div>
+        @if (getLoanProductKeys().length === 0) {
+          <p class="text-muted small mb-0">No loan products in config.</p>
+        }
+      </div>
+    }
+  </section>
+</div>
+
+<!-- Add user modal (NgbModal) -->
+<ng-template #addUserTpl let-modal>
+  <div class="modal-header d-flex align-items-center justify-content-between">
+    <h5 class="modal-title mb-0">Add new user</h5>
+    <button type="button" class="modal-close-icon" (click)="modal.dismiss()" aria-label="Close">
+      <lucide-icon name="x" [size]="22"></lucide-icon>
+    </button>
+  </div>
+  <form [formGroup]="addUserForm" (ngSubmit)="submitAddUser(modal)">
+    <div class="modal-body">
+      <div class="row g-3">
+        <div class="col-6">
+          <label class="form-label required">First name</label>
+          <input formControlName="firstName" class="form-control" />
+        </div>
+        <div class="col-6">
+          <label class="form-label required">Last name</label>
+          <input formControlName="lastName" class="form-control" />
+        </div>
+        <div class="col-12">
+          <label class="form-label">Middle name</label>
+          <input formControlName="middleName" class="form-control" />
+        </div>
+        <div class="col-12">
+          <label class="form-label required">Email</label>
+          <input formControlName="email" type="email" class="form-control" />
+        </div>
+        <div class="col-12">
+          <label class="form-label required">Phone (10 digits)</label>
+          <input formControlName="phone" class="form-control" maxlength="10" />
+        </div>
+        <div class="col-12">
+          <label class="form-label required">Password</label>
+          <input formControlName="password" type="password" class="form-control" />
+        </div>
+        <div class="col-6">
+          <label class="form-label required">Role</label>
+          <select formControlName="role" class="form-select">
+            @for (r of roles; track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="form-label">Status</label>
+          <select formControlName="status" class="form-select">
+            <option [value]="true">Active</option>
+            <option [value]="false">Inactive</option>
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="form-label required">Branch ID</label>
+          <input formControlName="branchId" type="number" class="form-control" min="1" />
+        </div>
+        <div class="col-6">
+          <label class="form-label required">Designation</label>
+          <input formControlName="empDesignation" class="form-control" placeholder="e.g. Loan Officer" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="addUserLoading">Create</button>
+    </div>
+  </form>
+</ng-template>
+
+<!-- Modify user modal (NgbModal) -->
+<ng-template #modifyUserTpl let-modal>
+  <div class="modal-header d-flex align-items-center justify-content-between">
+    <h5 class="modal-title mb-0">Modify user</h5>
+    <button type="button" class="modal-close-icon" (click)="modal.dismiss()" aria-label="Close">
+      <lucide-icon name="x" [size]="22"></lucide-icon>
+    </button>
+  </div>
+  <form [formGroup]="modifyUserForm" (ngSubmit)="submitModifyUser(modal)">
+    <div class="modal-body">
+      <div class="row g-3">
+        <div class="col-6">
+          <label class="form-label">Role</label>
+          <select formControlName="role" class="form-select">
+            <option value="">—</option>
+            @for (r of roles; track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="form-label">Status</label>
+          <select formControlName="status" class="form-select">
+            <option [value]="null">—</option>
+            <option [value]="true">Active</option>
+            <option [value]="false">Archived</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">
+            <input type="checkbox" formControlName="resetPassword" /> Reset password on next login
+          </label>
+        </div>
+        <div class="col-6">
+          <label class="form-label">Branch ID</label>
+          <input formControlName="branchId" type="number" class="form-control" min="1" />
+        </div>
+        <div class="col-6">
+          <label class="form-label">Designation</label>
+          <input formControlName="empDesignation" class="form-control" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="modifyUserLoading">Save</button>
+    </div>
+  </form>
+</ng-template>
+
+<!-- Config edit modal (ng-template for NgbModal) -->
+<ng-template #configEditTpl let-modal>
+  <div class="modal-header d-flex align-items-center justify-content-between">
+    <h5 class="modal-title mb-0">Edit loan product: {{ getEditingConfigProductKey() }}</h5>
+    <button type="button" class="modal-close-icon" (click)="modal.dismiss()" aria-label="Close">
+      <lucide-icon name="x" [size]="22"></lucide-icon>
+    </button>
+  </div>
+  <div class="modal-body">
+    @if (getLoanProduct(getEditingConfigProductKey())) {
+      <div class="modal-section">
+        <div class="modal-section-title">Rates</div>
+        <div class="row g-2">
+          <div class="col-4">
+            <label class="form-label">EBLR spread (bps)</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="configEditRates.eblr_spread_bps" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Floor rate %</label>
+            <input type="number" step="0.1" class="form-control form-control-sm" [(ngModel)]="configEditRates.floor_rate" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Ceiling rate %</label>
+            <input type="number" step="0.1" class="form-control form-control-sm" [(ngModel)]="configEditRates.ceiling_rate" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Validations</div>
+        <div class="row g-2">
+          <div class="col-4">
+            <label class="form-label">Min loan amount</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="configEditValidations['min_loan_amount']" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Max loan amount</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="configEditValidations['max_loan_amount']" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Min tenure (months)</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="configEditValidations['min_tenure_months']" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Max tenure (months)</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="configEditValidations['max_tenure_months']" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Max LTV %</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="configEditValidations['max_ltv_percent']" />
+          </div>
+          <div class="col-4">
+            <label class="form-label">Collateral required</label>
+            <select class="form-select form-select-sm" [(ngModel)]="configEditValidations['collateral_required']">
+              <option [ngValue]="true">Yes</option>
+              <option [ngValue]="false">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="small text-muted">Risk adjustments (credit/age/employment/ltv bps) are preserved as-is when saving.</p>
+    } @else {
+      <p class="text-muted">Product not found.</p>
+    }
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="saveConfigEdit(modal)">Save</button>
+  </div>
+</ng-template>

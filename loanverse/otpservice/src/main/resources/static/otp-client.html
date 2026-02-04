@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>OTP Client</title>
+    <style>
+        body { font-family: sans-serif; max-width: 560px; margin: 32px auto; }
+        input { padding: 8px; width: 100%; margin: 6px 0; }
+        button { padding: 8px 16px; }
+        pre { background: #111; color: #0f0; padding: 12px; min-height: 180px; }
+    </style>
+</head>
+<body>
+<h3>OTP Client (WebSocket)</h3>
+<label>Identifier (phone or email):</label>
+<input id="id" placeholder="e.g., +911234567890 or user@example.com" value="+911234567890"/>
+<button id="connect">Connect</button>
+<pre id="log"></pre>
+<script>
+    const logEl = document.getElementById('log');
+    const log = (m) => (logEl.textContent += m + "\n");
+    document.getElementById('connect').onclick = () => {
+      const id = document.getElementById('id').value;
+      if (!id) return alert('Enter an id');
+      const ws = new WebSocket(`ws://localhost:8080/ws?id=${encodeURIComponent(id)}`);
+      ws.onopen = () => log("Connected as " + id);
+      ws.onmessage = (ev) => log("Received: " + ev.data);
+      ws.onerror = () => log("WebSocket error");
+      ws.onclose = () => log("Closed");
+    };
+</script>
+</body>
+</html>

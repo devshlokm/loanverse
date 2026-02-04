@@ -1,0 +1,106 @@
+// =============================================================================
+// Base element styles — typography, spacing, focus, selection
+// =============================================================================
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
+}
+
+// Headings use type scale
+h1, .h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+}
+
+h2, .h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+h3, .h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+h4, .h4, h5, .h5, h6, .h6 {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text);
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+small, .text-muted {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-primary-600);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+  &:hover {
+    color: var(--color-primary-700);
+  }
+  [data-theme='dark'] & {
+    color: var(--color-primary-400);
+    &:hover {
+      color: var(--color-primary-300);
+    }
+  }
+}
+
+// Focus ring (accessibility) — teal, never blue
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+// Remove default blue tap highlight on buttons/links (mobile)
+button,
+a,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+[data-theme='dark'] ::selection {
+  background-color: var(--color-primary-700);
+  color: var(--color-neutral-0);
+}

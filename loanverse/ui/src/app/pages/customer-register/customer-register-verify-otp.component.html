@@ -1,0 +1,37 @@
+<div class="glass-card animate-scale-in">
+  <h2 class="h4 mb-4">Verify OTP</h2>
+  <p class="text-muted small mb-4">Enter the OTPs sent to your email and phone.</p>
+
+  <form [formGroup]="form" (ngSubmit)="verify()">
+    <div class="mb-3">
+      <label class="form-label required">Email OTP</label>
+      <input formControlName="emailOtp" class="form-control" type="text" maxlength="6" placeholder="6 digits" />
+      @if (form.get('emailOtp')?.invalid && form.get('emailOtp')?.touched) {
+        <small class="text-danger">Required (min 4)</small>
+      }
+    </div>
+    <div class="mb-3">
+      <label class="form-label required">Phone OTP</label>
+      <input formControlName="phoneOtp" class="form-control" type="text" maxlength="6" placeholder="6 digits" />
+      @if (form.get('phoneOtp')?.invalid && form.get('phoneOtp')?.touched) {
+        <small class="text-danger">Required (min 4)</small>
+      }
+    </div>
+
+    <app-captcha-block
+      [imageBase64]="captchaImage"
+      [loading]="captchaLoading"
+      [captchaValue]="captchaValue"
+      (captchaValueChange)="captchaValue = $event"
+      (refresh)="loadCaptcha()"
+    />
+
+    <button type="submit" class="btn btn-primary w-100 mt-4" [disabled]="submitLoading">
+      {{ submitLoading ? 'Verifying…' : 'Verify and register' }}
+    </button>
+  </form>
+
+  <p class="mt-4 mb-0 small text-center text-muted">
+    <a routerLink="/cust/register">Back to registration</a>
+  </p>
+</div>

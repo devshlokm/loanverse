@@ -1,0 +1,263 @@
+{
+  "version": "1.1",
+  "benchmarks": {
+    "rbi_repo_rate_percent": 5.5
+  },
+  "interest_calculation": {
+    "eblr_formula": "rbi_repo_rate_percent + (eblr_spread_bps / 100)",
+    "final_formula": "clamp(eblr_percent + (credit_score_bps + age_bps + employment_bps + ltv_bps) / 100, floor_rate, ceiling_rate)"
+  },
+  "loan_products": {
+    "home_loan": {
+      "rates": {
+        "eblr_spread_bps": 300,
+        "floor_rate": 7.0,
+        "ceiling_rate": 16.0
+      },
+      "validations": {
+        "min_age_years": 21,
+        "max_age_at_maturity_years": 70,
+        "min_loan_amount": 200000,
+        "max_loan_amount": 50000000,
+        "min_tenure_months": 120,
+        "max_tenure_months": 360,
+        "max_moratorium_months": 24,
+        "max_ltv_percent": 90,
+        "collateral_required": true
+      },
+      "risk_adjustments": {
+        "credit_score_bps": [
+          { "min": 800, "max": 900, "bps": -25 },
+          { "min": 750, "max": 799, "bps": 0 },
+          { "min": 700, "max": 749, "bps": 25 },
+          { "min": 650, "max": 699, "bps": 75 },
+          { "min": 600, "max": 649, "bps": 150 },
+          { "min": 300, "max": 599, "bps": 250 }
+        ],
+        "age_bps": [
+          { "min": 18, "max": 24, "bps": 20 },
+          { "min": 25, "max": 45, "bps": 0 },
+          { "min": 46, "max": 60, "bps": 10 },
+          { "min": 61, "max": 70, "bps": 40 }
+        ],
+        "employment_bps": {
+          "salaried": 0,
+          "self_employed": 25
+        },
+        "ltv_bps": [
+          { "max_ltv": 75, "bps": 0 },
+          { "max_ltv": 85, "bps": 20 },
+          { "max_ltv": 90, "bps": 50 }
+        ]
+      }
+    },
+    "auto_loan": {
+      "rates": {
+        "eblr_spread_bps": 375,
+        "floor_rate": 7.5,
+        "ceiling_rate": 18.0
+      },
+      "validations": {
+        "min_age_years": 18,
+        "max_age_at_maturity_years": 70,
+        "min_loan_amount": 100000,
+        "max_loan_amount": 10000000,
+        "min_tenure_months": 12,
+        "max_tenure_months": 96,
+        "max_moratorium_months": 3,
+        "max_ltv_percent": 90,
+        "collateral_required": true
+      },
+      "risk_adjustments": {
+        "credit_score_bps": [
+          { "min": 800, "max": 900, "bps": -15 },
+          { "min": 750, "max": 799, "bps": 0 },
+          { "min": 700, "max": 749, "bps": 35 },
+          { "min": 650, "max": 699, "bps": 100 },
+          { "min": 600, "max": 649, "bps": 200 },
+          { "min": 300, "max": 599, "bps": 350 }
+        ],
+        "age_bps": [
+          { "min": 18, "max": 24, "bps": 25 },
+          { "min": 25, "max": 45, "bps": 0 },
+          { "min": 46, "max": 60, "bps": 10 },
+          { "min": 61, "max": 70, "bps": 35 }
+        ],
+        "employment_bps": {
+          "salaried": 0,
+          "self_employed": 20
+        },
+        "ltv_bps": [
+          { "max_ltv": 80, "bps": 0 },
+          { "max_ltv": 85, "bps": 20 },
+          { "max_ltv": 90, "bps": 40 }
+        ]
+      }
+    },
+    "personal_loan_property": {
+      "rates": {
+        "eblr_spread_bps": 525,
+        "floor_rate": 8.0,
+        "ceiling_rate": 20.0
+      },
+      "validations": {
+        "min_age_years": 21,
+        "max_age_at_maturity_years": 70,
+        "min_loan_amount": 500000,
+        "max_loan_amount": 50000000,
+        "min_tenure_months": 12,
+        "max_tenure_months": 240,
+        "max_moratorium_months": 6,
+        "max_ltv_percent": 70,
+        "collateral_required": true
+      },
+      "risk_adjustments": {
+        "credit_score_bps": [
+          { "min": 800, "max": 900, "bps": -15 },
+          { "min": 750, "max": 799, "bps": 0 },
+          { "min": 700, "max": 749, "bps": 25 },
+          { "min": 650, "max": 699, "bps": 75 },
+          { "min": 600, "max": 649, "bps": 150 },
+          { "min": 300, "max": 599, "bps": 275 }
+        ],
+        "age_bps": [
+          { "min": 18, "max": 24, "bps": 10 },
+          { "min": 25, "max": 45, "bps": 0 },
+          { "min": 46, "max": 60, "bps": 10 },
+          { "min": 61, "max": 70, "bps": 30 }
+        ],
+        "employment_bps": {
+          "salaried": 0,
+          "self_employed": 15
+        },
+        "ltv_bps": [
+          { "max_ltv": 55, "bps": 0 },
+          { "max_ltv": 65, "bps": 20 },
+          { "max_ltv": 70, "bps": 40 }
+        ]
+      }
+    },
+    "personal_loan_jewellery": {
+      "rates": {
+        "eblr_spread_bps": 475,
+        "floor_rate": 7.0,
+        "ceiling_rate": 24.0
+      },
+      "validations": {
+        "min_age_years": 18,
+        "max_age_at_maturity_years": 70,
+        "min_loan_amount": 10000,
+        "max_loan_amount": 10000000,
+        "min_tenure_months": 3,
+        "max_tenure_months": 36,
+        "max_moratorium_months": 0,
+        "max_ltv_percent": 75,
+        "collateral_required": true
+      },
+      "risk_adjustments": {
+        "credit_score_bps": [
+          { "min": 800, "max": 900, "bps": -10 },
+          { "min": 750, "max": 799, "bps": 0 },
+          { "min": 700, "max": 749, "bps": 10 },
+          { "min": 650, "max": 699, "bps": 40 },
+          { "min": 600, "max": 649, "bps": 100 },
+          { "min": 300, "max": 599, "bps": 200 }
+        ],
+        "age_bps": [
+          { "min": 18, "max": 70, "bps": 0 }
+        ],
+        "employment_bps": {
+          "salaried": 0,
+          "self_employed": 0
+        },
+        "ltv_bps": [
+          { "max_ltv": 65, "bps": 0 },
+          { "max_ltv": 70, "bps": 20 },
+          { "max_ltv": 75, "bps": 50 }
+        ]
+      }
+    },
+    "personal_loan_securities": {
+      "rates": {
+        "eblr_spread_bps": 550,
+        "floor_rate": 7.5,
+        "ceiling_rate": 22.0
+      },
+      "validations": {
+        "min_age_years": 30,
+        "max_age_at_maturity_years": 70,
+        "min_loan_amount": 25000,
+        "max_loan_amount": 50000000,
+        "min_tenure_months": 6,
+        "max_tenure_months": 36,
+        "max_moratorium_months": 0,
+        "max_ltv_percent": 80,
+        "collateral_required": true
+      },
+      "risk_adjustments": {
+        "credit_score_bps": [
+          { "min": 800, "max": 900, "bps": -10 },
+          { "min": 750, "max": 799, "bps": 0 },
+          { "min": 700, "max": 749, "bps": 20 },
+          { "min": 650, "max": 699, "bps": 60 },
+          { "min": 600, "max": 649, "bps": 120 },
+          { "min": 300, "max": 599, "bps": 220 }
+        ],
+        "age_bps": [
+          { "min": 18, "max": 24, "bps": 5 },
+          { "min": 25, "max": 45, "bps": 0 },
+          { "min": 46, "max": 60, "bps": 5 },
+          { "min": 61, "max": 70, "bps": 20 }
+        ],
+        "employment_bps": {
+          "salaried": 0,
+          "self_employed": 10
+        },
+        "ltv_bps": [
+          { "max_ltv": 50, "bps": 0 },
+          { "max_ltv": 65, "bps": 15 },
+          { "max_ltv": 80, "bps": 40 }
+        ]
+      }
+    },
+    "personal_loan_no_collateral": {
+      "rates": {
+        "eblr_spread_bps": 700,
+        "floor_rate": 10.0,
+        "ceiling_rate": 28.0
+      },
+      "validations": {
+        "min_age_years": 21,
+        "max_age_at_maturity_years": 70,
+        "min_loan_amount": 25000,
+        "max_loan_amount": 5000000,
+        "min_tenure_months": 12,
+        "max_tenure_months": 72,
+        "max_moratorium_months": 0,
+        "max_ltv_percent": null,
+        "collateral_required": false
+      },
+      "risk_adjustments": {
+        "credit_score_bps": [
+          { "min": 800, "max": 900, "bps": -50 },
+          { "min": 750, "max": 799, "bps": 0 },
+          { "min": 700, "max": 749, "bps": 75 },
+          { "min": 650, "max": 699, "bps": 200 },
+          { "min": 600, "max": 649, "bps": 400 },
+          { "min": 300, "max": 599, "bps": 700 }
+        ],
+        "age_bps": [
+          { "min": 18, "max": 24, "bps": 20 },
+          { "min": 25, "max": 45, "bps": 0 },
+          { "min": 46, "max": 60, "bps": 15 },
+          { "min": 61, "max": 70, "bps": 30 }
+        ],
+        "employment_bps": {
+          "salaried": 0,
+          "self_employed": 30
+        },
+        "ltv_bps": []
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+// =============================================================================
+// Loanverse theme — single entry for global theme
+// Order: tokens → light (default) → dark (overrides) → base → glass → animations → skeletons → bootstrap
+// =============================================================================
+
+@use 'variables';
+@use 'light';
+@use 'dark';
+@use 'tokens';
+@use 'base';
+@use 'glass';
+@use 'animations';
+@use 'skeletons';
+@use 'bootstrap-overrides';
